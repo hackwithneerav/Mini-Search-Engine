@@ -1,0 +1,13 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "type": "java",
+      "name": "Run Mini Search Engine",
+      "request": "launch",
+      "mainClass": "Main",
+      "cwd": "${workspaceFolder}",
+      "classPaths": ["$Auto", "${workspaceFolder}/lib/sqlite-jdbc-3.36.0.3.jar"]
+    }
+  ]
+}

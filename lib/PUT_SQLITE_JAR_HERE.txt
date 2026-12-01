@@ -1,0 +1,7 @@
+Put the SQLite JDBC driver (one .jar file) in THIS folder.
+
+Download (about 13 MB):
+  https://repo1.maven.org/maven2/org/xerial/sqlite-jdbc/3.36.0.3/sqlite-jdbc-3.36.0.3.jar
+
+After downloading, this folder should contain:   sqlite-jdbc-3.36.0.3.jar
+Then run run.bat again. The status bar (bottom right) will show "Database: connected".
