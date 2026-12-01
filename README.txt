@@ -1,47 +1,93 @@
-MINI SEARCH ENGINE  -  Java Swing + SQLite
-Author: Neerav Thukral (24BCAM038)
 
-STEP 1 - ONE-TIME SETUP (DATABASE DRIVER)
-  Download the SQLite JDBC driver (one .jar file) and put it in the "lib" folder:
-  https://repo1.maven.org/maven2/org/xerial/sqlite-jdbc/3.36.0.3/sqlite-jdbc-3.36.0.3.jar
-  (If the link does not work: search "sqlite-jdbc" on mvnrepository.com and
-   download the jar of any version.)
-  Without this file the search engine still works, but the database is "not connected".
+# Mini Search Engine
 
-STEP 2 - RUN
-  Windows : double-click run.bat   (or run the 2 commands below)
-  Mac/Linux: ./run.sh
+A Java-based desktop search application that searches text documents using an Inverted Index and ranks results using the TF-IDF (Term Frequency–Inverse Document Frequency) technique.
 
-  Manual commands (inside this folder):
-      javac -d out src/*.java
-      java -cp "out;lib/*" Main          (on Mac/Linux use  "out:lib/*"  )
+## Overview
 
-  Needs JDK 8 or higher (check with:  javac -version)
-  Run from THIS folder so the program finds the "documents" and "lib" folders.
+Mini Search Engine allows users to load a folder containing `.txt` files, search for keywords, and view relevant documents ranked by their search scores.
 
-DATABASE
-  File       : searchengine.db  (created automatically on first run)
-  Tables     : documents, inverted_index, search_history
-  SQL scripts: database/schema.sql, database/sample_queries.sql
-  What it does:
-    - saves the indexed documents and the inverted index when a folder is loaded
-    - saves every search in search_history
-    - reloads "Recent searches" from the database when the program starts
-    - History button shows the saved searches and statistics (Clear History available)
-  To look inside the database use the free tool "DB Browser for SQLite"
-  (sqlitebrowser.org): open searchengine.db and run the queries in sample_queries.sql.
+The application uses Java Swing for its graphical interface, a HashMap-based inverted index for efficient searching, and SQLite for storing indexed data and search history.
 
-FILES
-  src/Main.java             - starts the application
-  src/SearchGUI.java        - Swing graphical interface
-  src/Indexer.java          - inverted index + TF-IDF ranking (core logic)
-  src/DatabaseManager.java  - all JDBC / SQL code (SQLite)
-  src/Document.java         - one loaded text file
-  src/SearchResult.java     - one ranked result (score + snippet)
-  documents/                - 10 sample .txt files to search
-  database/                 - SQL scripts
-  lib/                      - put the sqlite-jdbc jar here
+## Features
 
-TRY THESE SEARCHES
-  search engine | java | solar electricity bill | engines | xyzabc
-  Then click "History", close the program, run it again and check Recent searches.
+- **Folder indexing:** Load a folder containing text files.
+- **Inverted Index:** Maps words to the documents in which they appear.
+- **TF-IDF ranking:** Ranks matching documents according to their relevance.
+- **Stop-word removal:** Filters common words such as "the", "is", and "and".
+- **Word normalization:** Handles basic word variations such as singular and plural forms.
+- **Search history:** Keeps track of recent searches.
+- **Document preview:** Displays document content and highlights matching keywords.
+- **Open document:** Open a selected result from the application.
+- **SQLite integration:** Stores document index information and search history.
+
+## Technologies Used
+
+| Technology | Purpose |
+|---|---|
+| Java | Core application logic |
+| Java Swing | Graphical user interface |
+| HashMap | Inverted index implementation |
+| TF-IDF | Search result ranking |
+| SQLite | Persistent data storage |
+| JDBC | Java database connectivity |
+
+## Project Structure
+
+```text
+MiniSearchEngine/
+├── src/
+│   ├── Main.java
+│   ├── SearchGUI.java
+│   ├── Indexer.java
+│   ├── DatabaseManager.java
+│   ├── Document.java
+│   └── SearchResult.java
+├── database/
+│   ├── schema.sql
+│   └── sample_queries.sql
+├── documents/
+├── lib/
+├── README.md
+└── .gitignore
+```
+
+## How to Run
+
+### Prerequisites
+
+- Java Development Kit (JDK) installed.
+- SQLite JDBC driver available in the project's `lib` folder.
+- Visual Studio Code or another Java IDE.
+
+### Steps
+
+1. Clone or download this repository.
+2. Open the project folder in VS Code.
+3. Make sure the SQLite JDBC driver is available and configured in the project.
+4. Ensure the required `.txt` documents are present in the `documents` folder.
+5. Run `Main.java`.
+6. Use **Load Folder** to select a folder containing `.txt` files if required.
+7. Enter a search query and click **Search**.
+
+## Search Algorithm
+
+The application uses an inverted index to map each term to the documents containing it.
+
+The search ranking uses:
+
+- **Term Frequency (TF):** Frequency of a term in a document, divided by the document's word count.
+- **Inverse Document Frequency (IDF):** Gives greater weight to terms that occur in fewer documents.
+
+The calculated TF-IDF scores are used to rank matching documents, with higher-scoring results displayed first.
+
+## Screenshots
+
+Application screenshots will be added here.
+
+## Author
+
+**Neerav**
+
+GitHub: [hackwithneerav](https://github.com/hackwithneerav)
+
